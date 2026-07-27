@@ -16,7 +16,7 @@ function Products() {
     }
  
     axios
-        .get("http://localhost:5001/products")
+        .get("https://metta-spdlab.onrender.com/products")
         .then((response) => {
           setProducts(response.data);
         })
@@ -27,7 +27,7 @@ function Products() {
 
   const handleLogout = () => {
     localStorage.removeItem("token");
-    navigate("/login");
+    navigate("/");
   };
 
   return (

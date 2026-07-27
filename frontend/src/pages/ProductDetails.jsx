@@ -1,15 +1,16 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
 
 function ProductDetails() {
   const { id } = useParams();
+  const navigate = useNavigate();
 
   const [product, setProduct] = useState(null);
 
   useEffect(() => {
     axios
-      .get(`http://localhost:5001/products/${id}`)
+      .get(`https://metta-spdlab.onrender.com/products/${id}`)
       .then((response) => {
         setProduct(response.data);
       })
@@ -44,6 +45,22 @@ function ProductDetails() {
         boxShadow: "0 10px 30px rgba(0,0,0,0.4)",
       }}
     >
+      <button
+      onClick={() => navigate("/products")}
+      style={{
+        marginBottom: "20px",
+        padding: "10px 18px",
+        border: "none",
+        borderRadius: "8px",
+        background: "#8b5cf6",
+        color: "white",
+        cursor: "pointer",
+        fontWeight: "600",
+        fontSize: "1rem",
+        }}
+      >
+        Back to Products
+        </button>
       <img
         src={product.image}
         alt={product.name}
@@ -68,6 +85,19 @@ function ProductDetails() {
         {product.name}
       </h1>
 
+      <p
+        style={{
+          color: "#cfcfcf",
+          lineHeight: "1.2",
+          maxWidth: "650px",
+          margin: "0 auto",
+          fontStyle: "italic",
+          marginBottom: "3rem",
+        }}
+      >
+        {product.description}
+      </p>
+
       <h2
         style={{
           color: "#a78bfa",
@@ -77,16 +107,6 @@ function ProductDetails() {
         Rp {product.price.toLocaleString("id-ID")}
       </h2>
 
-      <p
-        style={{
-          color: "#cfcfcf",
-          lineHeight: "1.8",
-          maxWidth: "650px",
-          margin: "0 auto",
-        }}
-      >
-        {product.description}
-      </p>
     </div>
     </div>
     );

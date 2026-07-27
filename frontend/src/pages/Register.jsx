@@ -11,9 +11,13 @@ function Register() {
         useState("");
 
     const handleRegister = async () => {
+        if (password !== confirmPassword) {
+            alert("Passwords do not match.");
+            return;
+        }
         try {
             await axios.post(
-                "http://localhost:5001/register",
+                "https://metta-spdlab.onrender.com/register",
                 {
                     username,
                     email,
